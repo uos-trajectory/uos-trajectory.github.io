@@ -17,7 +17,8 @@
 /* VOICE   학과 공모전 공식 사이트. 공고문처럼 담백하고 정확하게
    IDEA    메뉴마다 따로 들어가는 공모전 공식 페이지 (레퍼런스: 갤럭시 사진공모전)
    PICTURE 실제 드론 실험 영상 프레임: 홈 대표 카드 사진, 제공 자료의 장면 카드와 좌표계 그림
-   COLOUR  흰 바탕, 진파랑 #0A10A8 제목·버튼, 노랑 #EBB827 배지, 검정 대표 카드, 연회색 #F5F6F8 띠
+   COLOUR  흰 바탕, 진파랑 #0A10A8 제목·버튼, 노랑 #EBB827 배지, 검정 대표 카드·바닥글, 연회색 #F5F6F8 표
+           변주는 가끔만: 홈 첫 화면·홈 공지·하위 페이지 머리에 옅은 남색 띠(--tint)와 좌표 격자, 홈에는 점선 궤적
    TYPE    Pretendard(없으면 Noto Sans KR) 800/700/400, 좌표 예시는 IBM Plex Mono
    LAYOUT  떠 있는 알약형 헤더 + 페이지 하나씩: 홈은 큰 제목·대표 카드·바로가기, 하위 페이지는 경로·제목·본문 / 폰은 한 줄 */
 :root{--gtext:#0A10A8;--bg:#fff;--ink:#14161c;--muted:#5a606c;--line:#e2e5eb;--soft:#f5f6f8;--blue:#0A10A8;--blue2:#070b80;--head:#0A10A8;--yellow:#EBB827;--dark:#0c0d14;--ok:#13804b;--bad:#c0261c;--warn:#8f5d00;color-scheme:light}
@@ -31,7 +32,7 @@ a{color:inherit}
 code,.mono{font-family:'IBM Plex Mono',ui-monospace,Consolas,monospace;font-size:.92em}
 .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
 .hd{position:sticky;top:12px;z-index:30;padding:0 20px;margin-top:12px}
-.hd .bar{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--soft) 92%,transparent);backdrop-filter:blur(10px);border-radius:999px;box-shadow:0 4px 18px rgba(0,0,0,.07);padding:7px 8px 7px 24px;position:relative}
+.hd .bar{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-radius:999px;box-shadow:0 4px 18px rgba(0,0,0,.07);padding:7px 8px 7px 24px;position:relative}
 .logo{font-weight:800;text-decoration:none;white-space:nowrap;font-size:16px;margin-right:auto;display:flex;align-items:center;gap:8px}
 .logo i{width:22px;height:22px;border-radius:6px;background:var(--blue);display:inline-block;position:relative;flex:none}
 .logo i::after{content:"";position:absolute;left:5px;top:5px;width:12px;height:12px;border-radius:50%;border:2.5px solid var(--yellow)}
@@ -211,6 +212,28 @@ footer nav a:hover{color:var(--head)}
 .float strong{display:block;font-size:18px;line-height:1.3;margin:2px 0 10px}
 .float a{display:inline-block;background:#fff;color:var(--blue);border-radius:999px;padding:4px 12px;font-weight:700;font-size:14px;text-decoration:none}
 .float button{position:absolute;left:-14px;top:12px;width:28px;height:28px;border-radius:50%;border:0;background:#fff;color:var(--blue);font-weight:800;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+/* 배경 변주: 기본은 흰 바탕. 아래 네 곳에만 옅은 남색 띠 */
+:root{--tint:color-mix(in srgb,var(--head) 6%,var(--bg));--gridc:color-mix(in srgb,var(--head) 6%,transparent)}
+main{overflow-x:clip}
+main>section{position:relative;isolation:isolate}
+section[data-view=home]::before{content:"";position:absolute;z-index:-2;left:0;right:0;top:-80px;height:820px;background:linear-gradient(var(--gridc) 1px,transparent 1px) 50% 0/44px 44px,linear-gradient(90deg,var(--gridc) 1px,transparent 1px) 50% 0/44px 44px,var(--tint);-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}
+.traj{position:absolute;z-index:-1;left:0;top:-80px;width:100%;height:640px;pointer-events:none;fill:none;color:var(--head);-webkit-mask-image:linear-gradient(#000 55%,transparent 92%);mask-image:linear-gradient(#000 55%,transparent 92%)}
+.traj path{stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-dasharray:0 13;opacity:.22}
+.traj circle{fill:currentColor;opacity:.36}
+.traj circle.h{fill:none;stroke:currentColor;stroke-width:1.5;opacity:.2}
+.homeblock{position:relative;margin-top:72px}
+.homeblock::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:var(--tint)}
+.ph{position:relative;padding-bottom:36px}
+.ph::before,.ph::after{content:"";position:absolute;top:-80px;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw)}
+.ph::before{z-index:-2;background:var(--tint)}
+.ph::after{z-index:-1;background:linear-gradient(var(--gridc) 1px,transparent 1px) 50% 100%/44px 44px,linear-gradient(90deg,var(--gridc) 1px,transparent 1px) 50% 100%/44px 44px;-webkit-mask-image:linear-gradient(90deg,transparent 35%,#000 90%);mask-image:linear-gradient(90deg,transparent 35%,#000 90%)}
+.ph+.body{padding-top:40px}
+.ph .subnav{border-bottom:0;margin:22px 0 0;padding-bottom:0}
+.ph .subnav a{background:var(--bg)}
+.ph .subnav a[aria-current=page]{background:var(--blue)}
+footer{background:var(--dark);border-top:0;color:#a6abb8}
+footer b{color:#fff}
+footer nav a:hover{color:#fff}
 @media (max-width:1540px){.float{display:none}}
 @media (max-width:1040px){
 .menu{display:none;position:absolute;left:0;right:0;top:58px;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.1)}
@@ -240,6 +263,8 @@ th,td{padding:10px 8px}
 .contact{grid-template-columns:minmax(0,1fr);padding:22px}
 .search{flex-basis:100%}
 }
+@media (max-width:860px){.traj{display:none}}
+@media (max-width:600px){.ph{padding-bottom:26px}.ph+.body{padding-top:28px}.homeblock{margin-top:48px}.ph::after{-webkit-mask-image:linear-gradient(90deg,transparent 20%,#000);mask-image:linear-gradient(90deg,transparent 20%,#000)}}
 @media (prefers-reduced-motion:reduce){.float{transition:none}}
 </style>
 </head>
@@ -260,6 +285,7 @@ th,td{padding:10px 8px}
 
 <!-- ===== 홈 ===== -->
 <section data-view="home">
+<svg class="traj" viewBox="0 0 1600 640" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false"><path d="M30 560C120 520 180 450 230 380S320 230 392 162"/><path d="M-20 470C50 450 100 410 140 360S210 250 270 215"/><path d="M1570 590C1480 550 1420 480 1370 410S1280 258 1208 190"/><path d="M1620 500C1550 480 1500 440 1460 390S1390 280 1330 245"/><circle cx="392" cy="162" r="5"/><circle class="h" cx="392" cy="162" r="12"/><circle cx="270" cy="215" r="5"/><circle class="h" cx="270" cy="215" r="12"/><circle cx="1208" cy="190" r="5"/><circle class="h" cx="1208" cy="190" r="12"/><circle cx="1330" cy="245" r="5"/><circle class="h" cx="1330" cy="245" r="12"/></svg>
 <div class="wrap top">
 <p class="kick">Trajectory Challenge</p>
 <h1 tabindex="-1">보행자·마이크로모빌리티<br>궤적추정 공모전</h1>
